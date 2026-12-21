@@ -2,7 +2,9 @@ module "repo" {
   source = "git::https://github.com/chaotic-ground/terraform-github-chaotic-repository?ref=v1.0.0"
 
   name        = "github-amber-template"
-  description = ""
+  description = "Template for small Amber libraries"
+  topics      = ["amber", "amber-lang", "jura", "template"]
+  is_template = true
   required_checks = [
     "actionlint",
     "no-long-comments",
@@ -20,10 +22,6 @@ module "repo" {
 import {
   id = "github-amber-template"
   to = module.repo.github_repository.this
-}
-import {
-  id = "github-amber-template:30124335"
-  to = module.repo.github_repository_ruleset.default
 }
 import {
   for_each = var.github_actions ? {} : { alerts = 0 }
