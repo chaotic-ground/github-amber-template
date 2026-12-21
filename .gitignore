@@ -11,3 +11,7 @@
 
 # uv
 /.venv/
+
+# Jura's packages, and the links it makes next to files that import them.
+/.jurassic_park/
+github.com/
