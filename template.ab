@@ -1,0 +1,7 @@
+/// Returns a greeting for `name`, or fails with status 1 if `name` is empty.
+pub fun greet(name: Text): Text? {
+    if name == "" {
+        fail 1
+    }
+    return "Hello, {name}!"
+}

@@ -7,6 +7,7 @@ module "repo" {
   is_template = true
   required_checks = [
     "actionlint",
+    "amber",
     "no-long-comments",
     "repository-only",
     "rumdl",

@@ -1,0 +1,14 @@
+import { assert, assert_eq } from "std/test"
+import { greet } from "../template.ab"
+
+test "greets by name" {
+    assert_eq(greet("Amber")?, "Hello, Amber!")?
+}
+
+test "fails on an empty name" {
+    let rejected = false
+    greet("") failed {
+        rejected = true
+    }
+    assert(rejected)?
+}
