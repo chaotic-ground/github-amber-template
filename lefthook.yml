@@ -2,6 +2,9 @@
 # Run `lefthook install` once after cloning to set up the git hooks.
 pre-commit:
   commands:
+    docs:
+      glob: "*.ab"
+      run: scripts/docs.sh && git add README.md
     yamllint:
       glob: "*.{yml,yaml}"
       run: uv run --frozen --group lint yamllint --strict {staged_files}
