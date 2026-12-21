@@ -1,0 +1,12 @@
+---
+# Run `lefthook install` once after cloning to set up the git hooks.
+pre-commit:
+  commands:
+    yamllint:
+      glob: "*.{yml,yaml}"
+      run: uv run --frozen --group lint yamllint --strict {staged_files}
+
+pre-push:
+  commands:
+    amber-test:
+      run: amber test .
