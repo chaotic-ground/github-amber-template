@@ -28,9 +28,10 @@ sources:
     spec:
       owner: amber-lang
       repository: amber
-      # Every Amber release is a pre-release (0.6.0-alpha), which the default filter skips.
+      # Releases are pre-releases (0.6.0-alpha), so allow those but not the rolling `nightly` one.
       versionfilter:
-        kind: latest
+        kind: regex
+        pattern: '^\d+\.\d+\.\d+(-alpha)?$'
       typefilter:
         prerelease: true
   # The pin being replaced, for the title, read from main rather than the bumped branch.
