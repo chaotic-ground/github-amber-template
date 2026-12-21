@@ -35,5 +35,8 @@ jobs:
       - name: Check every Amber file compiles
         run: git ls-files -z '*.ab' | xargs -0 -r -n1 amber check
 
+      - name: Check the API section of README.md matches the doc comments
+        run: scripts/docs.sh && git diff --exit-code README.md
+
       - name: Run the tests
         run: amber test .
